@@ -34,16 +34,17 @@ public class Customer implements Comparable<Customer> {
     public void setAlder(int alder) {
         this.alder = alder;
     }
-@Override
-    public int compareTo(Customer other) {
-        int efterNavnResult = this.efterNavn.compareTo(other.efterNavn);
-        if (efterNavnResult != 0){
+
+    @Override
+    public int compareTo(Customer otherCustomer) {
+        int efterNavnResult = this.efterNavn.compareTo(otherCustomer.efterNavn);
+        if (efterNavnResult != 0) {
             return efterNavnResult;
         }
-        int forNavnResult = this.forNavn.compareTo(other.forNavn);
-        if (forNavnResult !=0){
+        int forNavnResult = this.forNavn.compareTo(otherCustomer.forNavn);
+        if (forNavnResult != 0) {
             return forNavnResult;
         }
-        return Integer.compare(this.alder, other.alder);
+        return Integer.compare(this.alder, otherCustomer.alder);
     }
 }
